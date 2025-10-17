@@ -1,0 +1,17 @@
+Architecture Decision Record — FocusTasks small app
+
+Date: 2025-10-17
+Decision: Single-file vanilla implementation with closure store
+Context:
+- Assessment requires no frameworks, no global mutable task array, and closure-based store API.
+- Accessibility, keyboard navigation and single media query required.
+Decision:
+- Use createStore(storageKey) closure to encapsulate tasks and localStorage persistence.
+- Render DOM using safe DOM API and a dedicated escapeHTML function (escape before innerHTML).
+- Use event delegation on high-level wrappers (lists wrapper and form) to avoid per-row listeners.
+- Mobile-first layout with one media query at min-width:481px (only one allowed).
+Consequences:
+- Store is testable and immune to accidental external mutation.
+- UI is accessible and responsive; storage key is `focustasks_${SID4}` (replace SID4).
+Notes:
+- Replace SID4 in app.js with the last 4 digits of your student ID to avoid a -2 automatic deduction.

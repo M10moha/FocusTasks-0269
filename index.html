@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FocusTasks SID4</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="title-row">
+      <h1 id="app-title">FocusTasks 0269</h1>
+      <div id="analytics" aria-live="polite" class="analytics">Active: 0 · Done: 0 · Done %: 0.0%</div>
+    </div>
+  </header>
+
+  <main id="app" class="container" role="main">
+    <section class="panel add-panel" aria-labelledby="add-heading">
+      <h2 id="add-heading" class="visually-hidden">Add task</h2>
+      <form id="add-form" novalidate>
+        <label for="task-input">New task</label>
+        <div class="input-row">
+          <input id="task-input" name="title" type="text" autocomplete="off" required />
+          <button id="add-btn" type="submit">Add</button>
+        </div>
+        <div id="error" role="status" aria-live="polite" class="error" hidden></div>
+      </form>
+    </section>
+
+    <section class="panel lists" id="lists" aria-label="Task lists">
+      <div class="list-col" id="active-col">
+        <h2>Active</h2>
+        <div id="active-list" class="task-list" tabindex="0" aria-live="polite"></div>
+      </div>
+
+      <div class="list-col" id="done-col">
+        <h2>Done</h2>
+        <div id="done-list" class="task-list" tabindex="0" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <small></small>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
